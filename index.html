@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kivaro × Romar — Fase 1</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+
+  :root {
+    --preto: #0D0D0D;
+    --branco: #F7F7F5;
+    --verde: #00C46A;
+    --verde-escuro: #009950;
+    --cinza: #6B6B6B;
+    --cinza-claro: #E8E8E5;
+    --card: #161616;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--preto);
+    color: var(--branco);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    padding: 32px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #222;
+  }
+
+  .logo-kivaro {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: var(--verde);
+  }
+
+  .logo-cliente {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cinza);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 40px 60px;
+    max-width: 760px;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--verde);
+    color: var(--preto);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 span {
+    color: var(--verde);
+  }
+
+  .hero p {
+    font-size: 18px;
+    color: var(--cinza);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* PROBLEMA */
+  .section {
+    padding: 60px 40px;
+    border-top: 1px solid #222;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--verde);
+    margin-bottom: 32px;
+  }
+
+  .problema-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 760px;
+  }
+
+  .problema-card {
+    background: var(--card);
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 24px;
+  }
+
+  .problema-card .emoji {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .problema-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .problema-card p {
+    font-size: 14px;
+    color: var(--cinza);
+    line-height: 1.6;
+  }
+
+  /* FLUXO */
+  .fluxo {
+    max-width: 680px;
+  }
+
+  .step {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 0;
+    position: relative;
+  }
+
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 44px;
+    width: 2px;
+    height: calc(100% - 4px);
+    background: #2a2a2a;
+  }
+
+  .step-num {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    background: var(--verde);
+    color: var(--preto);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 15px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-content {
+    padding: 8px 0 40px;
+  }
+
+  .step-content h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .step-content p {
+    font-size: 14px;
+    color: var(--cinza);
+    line-height: 1.6;
+  }
+
+  .step-content .detalhe {
+    margin-top: 12px;
+    background: var(--card);
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #aaa;
+    font-style: italic;
+  }
+
+  /* CHECKLIST */
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    max-width: 760px;
+  }
+
+  .checklist-cat {
+    background: var(--card);
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  .checklist-cat h4 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--verde);
+    margin-bottom: 12px;
+  }
+
+  .checklist-cat ul {
+    list-style: none;
+  }
+
+  .checklist-cat ul li {
+    font-size: 13px;
+    color: #bbb;
+    padding: 4px 0;
+    border-bottom: 1px solid #222;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .checklist-cat ul li:last-child {
+    border-bottom: none;
+  }
+
+  .checklist-cat ul li::before {
+    content: '○';
+    color: var(--verde);
+    font-size: 10px;
+  }
+
+  /* MENSAGEM WHATSAPP */
+  .whatsapp-preview {
+    max-width: 420px;
+    background: #075E54;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .wa-header {
+    background: #128C7E;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .wa-avatar {
+    width: 36px;
+    height: 36px;
+    background: var(--verde);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .wa-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+  }
+
+  .wa-status {
+    font-size: 12px;
+    color: #9de0d6;
+  }
+
+  .wa-body {
+    padding: 20px;
+    background: #ECE5DD;
+  }
+
+  .wa-bubble {
+    background: white;
+    border-radius: 8px 8px 8px 2px;
+    padding: 12px 16px;
+    max-width: 90%;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+
+  .wa-bubble p {
+    font-size: 14px;
+    color: #111;
+    line-height: 1.6;
+  }
+
+  .wa-bubble .wa-time {
+    font-size: 11px;
+    color: #999;
+    text-align: right;
+    margin-top: 6px;
+  }
+
+  .wa-highlight {
+    color: #075E54;
+    font-weight: 700;
+  }
+
+  /* RESULTADO */
+  .resultado-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 760px;
+  }
+
+  .resultado-card {
+    background: var(--card);
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .resultado-numero {
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--verde);
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .resultado-desc {
+    font-size: 13px;
+    color: var(--cinza);
+    line-height: 1.5;
+  }
+
+  /* FASE 2 TEASER */
+  .fase2 {
+    background: #0a1a12;
+    border: 1px solid var(--verde-escuro);
+    border-radius: 10px;
+    padding: 32px;
+    max-width: 760px;
+  }
+
+  .fase2 h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--verde);
+  }
+
+  .fase2-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .fase2-item {
+    background: #0d2218;
+    border: 1px solid #1a4030;
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: #7de8b0;
+  }
+
+  /* PROPOSTA */
+  .proposta {
+    background: var(--verde);
+    color: var(--preto);
+    border-radius: 10px;
+    padding: 40px;
+    max-width: 760px;
+  }
+
+  .proposta h2 {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .proposta p {
+    font-size: 15px;
+    opacity: 0.7;
+    margin-bottom: 28px;
+  }
+
+  .preco-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .preco-box {
+    background: rgba(0,0,0,0.12);
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  .preco-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.6;
+    margin-bottom: 6px;
+  }
+
+  .preco-valor {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -1px;
+  }
+
+  .preco-detalhe {
+    font-size: 13px;
+    opacity: 0.6;
+    margin-top: 4px;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 40px;
+    border-top: 1px solid #222;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer .slogan {
+    font-size: 13px;
+    color: var(--cinza);
+    font-style: italic;
+  }
+
+  footer .contato {
+    font-size: 13px;
+    color: var(--verde);
+    font-weight: 600;
+  }
+
+  @media (max-width: 600px) {
+    header, .section, footer { padding: 24px 20px; }
+    .hero { padding: 48px 20px 40px; }
+    .problema-grid, .resultado-grid, .preco-grid { grid-template-columns: 1fr; }
+    .checklist-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-kivaro">KIVARO</div>
+  <div class="logo-cliente">Auto Center</div>
+</header>
+
+<!-- HERO -->
+<div class="hero" style="padding: 80px 40px 60px;">
+  <div class="tag">Fase 1 — Proposta</div>
+  <h1>Cada carro que entra<br>é uma receita<br><span>que você ainda não viu.</span></h1>
+  <p>Um sistema simples que identifica oportunidades de serviço em cada veículo e avisa o cliente automaticamente pelo WhatsApp.</p>
+</div>
+
+<!-- PROBLEMA -->
+<div class="section">
+  <div class="section-label">O problema de hoje</div>
+  <div class="problema-grid">
+    <div class="problema-card">
+      <span class="emoji">🔧</span>
+      <h3>Só faz o que pedem</h3>
+      <p>O carro entra, faz o serviço solicitado e sai — sem avaliar o que mais precisa de atenção.</p>
+    </div>
+    <div class="problema-card">
+      <span class="emoji">💸</span>
+      <h3>Receita invisível</h3>
+      <p>Óleo de freio, correia, filtros — serviços que você faz e que ficam parados porque ninguém pergunta.</p>
+    </div>
+    <div class="problema-card">
+      <span class="emoji">😶</span>
+      <h3>Cliente não sabe o que precisa</h3>
+      <p>O cliente só pede o que conhece. Se ninguém mostrar, ele vai embora sem resolver o resto.</p>
+    </div>
+    <div class="problema-card">
+      <span class="emoji">📉</span>
+      <h3>Ticket médio baixo</h3>
+      <p>Cada carro poderia render 30–60% a mais. Mas sem processo, essa receita some.</p>
+    </div>
+  </div>
+</div>
+
+<!-- COMO FUNCIONA -->
+<div class="section">
+  <div class="section-label">Como funciona</div>
+  <div class="fluxo">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Carro entra na oficina</h3>
+        <p>O mecânico abre o formulário no celular — leva menos de 2 minutos.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Preenche o checklist</h3>
+        <p>Verifica os itens principais do veículo e marca o status de cada um: OK, Atenção ou Urgente.</p>
+        <div class="detalhe">Nome do cliente · Telefone · Placa · Serviço solicitado · Checklist</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Sistema processa automaticamente</h3>
+        <p>O N8n captura as respostas, identifica os itens críticos e monta a mensagem personalizada.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>WhatsApp vai pro cliente</h3>
+        <p>O cliente recebe uma mensagem profissional informando que o carro ficou pronto e listando o que foi identificado.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content" style="padding-bottom: 0;">
+        <h3>Cliente responde e fecha o serviço</h3>
+        <p>Se quiser resolver na hora, responde SIM. Vocês fecham o serviço com o carro ainda na oficina.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="section">
+  <div class="section-label">Checklist padrão</div>
+  <div class="checklist-grid">
+    <div class="checklist-cat">
+      <h4>Motor</h4>
+      <ul>
+        <li>Óleo do motor</li>
+        <li>Óleo de freio</li>
+        <li>Água do radiador</li>
+        <li>Direção hidráulica</li>
+        <li>Correia dentada</li>
+        <li>Filtro de ar</li>
+      </ul>
+    </div>
+    <div class="checklist-cat">
+      <h4>Freios</h4>
+      <ul>
+        <li>Pastilhas dianteiras</li>
+        <li>Pastilhas traseiras</li>
+        <li>Disco de freio</li>
+        <li>Fluido (cor/nível)</li>
+      </ul>
+    </div>
+    <div class="checklist-cat">
+      <h4>Suspensão</h4>
+      <ul>
+        <li>Amortecedores</li>
+        <li>Terminal de direção</li>
+        <li>Pivô / bandeja</li>
+        <li>Coxim</li>
+      </ul>
+    </div>
+    <div class="checklist-cat">
+      <h4>Pneus & Elétrica</h4>
+      <ul>
+        <li>Calibragem</li>
+        <li>Desgaste dos sulcos</li>
+        <li>Bateria</li>
+        <li>Lâmpadas</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top: 16px; font-size: 13px; color: var(--cinza);">* Itens ajustáveis conforme preferência da oficina.</p>
+</div>
+
+<!-- WHATSAPP PREVIEW -->
+<div class="section">
+  <div class="section-label">Mensagem que o cliente recebe</div>
+  <div class="whatsapp-preview">
+    <div class="wa-header">
+      <div class="wa-avatar">🔧</div>
+      <div>
+        <div class="wa-name">Auto Center</div>
+        <div class="wa-status">online</div>
+      </div>
+    </div>
+    <div class="wa-body">
+      <div class="wa-bubble">
+        <p>Olá, <strong>João</strong>! 👋</p>
+        <br>
+        <p>Seu <strong>Civic 2019 (ABC-1234)</strong> ficou pronto! ✅</p>
+        <br>
+        <p><strong>Resumo da revisão:</strong></p>
+        <br>
+        <p>✅ Óleo do motor — OK<br>
+        ✅ Água do radiador — OK<br>
+        ✅ Pastilhas dianteiras — OK<br>
+        ✅ Amortecedores — OK<br>
+        ✅ Calibragem — OK</p>
+        <br>
+        <p>⚠️ <span class="wa-highlight">Óleo de freio</span> — precisa de atenção<br>
+        🚨 <span class="wa-highlight">Correia dentada</span> — troca urgente</p>
+        <br>
+        <p>Quer aproveitar que o carro ainda está aqui e já resolver os itens sinalizados?</p>
+        <br>
+        <p><strong>Responda SIM</strong> e a gente já passa o orçamento. 🚗</p>
+        <div class="wa-time">10:42 ✓✓</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="section">
+  <div class="section-label">O que isso gera</div>
+  <div class="resultado-grid">
+    <div class="resultado-card">
+      <div class="resultado-numero">+40%</div>
+      <div class="resultado-desc">potencial de aumento no ticket médio por veículo</div>
+    </div>
+    <div class="resultado-card">
+      <div class="resultado-numero">0</div>
+      <div class="resultado-desc">esforço de venda — o sistema faz a abordagem automaticamente</div>
+    </div>
+    <div class="resultado-card">
+      <div class="resultado-numero">2min</div>
+      <div class="resultado-desc">é o tempo do mecânico pra preencher o checklist por carro</div>
+    </div>
+  </div>
+</div>
+
+<!-- FASE 2 TEASER -->
+<div class="section">
+  <div class="section-label">Fase 2 — O que vem depois</div>
+  <div class="fase2">
+    <h3>Quando a Fase 1 estiver rodando, expandimos:</h3>
+    <div class="fase2-items">
+      <div class="fase2-item">🤖 Agente WhatsApp 24h</div>
+      <div class="fase2-item">📅 Agendamento automático</div>
+      <div class="fase2-item">🚗 Histórico por placa</div>
+      <div class="fase2-item">📊 Relatório de conversões</div>
+      <div class="fase2-item">🔔 Lembrete de revisão preventiva</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="slogan">"Não responde. Resolve."</div>
+  <div class="contato">kivaro.com.br</div>
+</footer>
+
+</body>
+</html>
